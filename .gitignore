@@ -1,0 +1,16 @@
+# Native build products
+*.o
+*.so
+juno_chorus.lv2/
+build-test/
+
+# Cross build products and the shipped tarball. Not tracked: the tarball is a
+# 46 KB binary that changes on every rebuild, so it belongs on a release rather
+# than in the history. Rebuild it with ./build-mod.sh.
+build-mod/
+*.tar.gz
+
+# Reference clone of peterall/junologue-chorus. Not vendored, because nothing is
+# compiled from it and it carries its own git history - see the README for the
+# one-line fetch and the pinned commit.
+upstream/

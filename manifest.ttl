@@ -1,0 +1,11 @@
+@prefix lv2:  <http://lv2plug.in/ns/lv2core#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+<http://looperlative.com/plugins/juno_chorus>
+    a lv2:Plugin ;
+    lv2:binary <juno_chorus.so> ;
+    rdfs:seeAlso <juno_chorus.ttl> .
+
+# Kept as a separate statement so a host that cannot parse the MOD vocabulary
+# still gets the plugin from the block above.
+<http://looperlative.com/plugins/juno_chorus> rdfs:seeAlso <modgui.ttl> .

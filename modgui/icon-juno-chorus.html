@@ -1,0 +1,130 @@
+<div class="mod-pedal mod-pedal-junochorus{{{cns}}}">
+  <div mod-role="drag-handle" class="mod-drag-handle"></div>
+
+  <div class="mod-plugin-brand"><h1>{{brand}}</h1></div>
+  <div class="mod-plugin-name"><h1>{{label}}</h1></div>
+
+  <div class="mod-light on" mod-role="bypass-light"></div>
+
+  <!-- Five indexed blocks rather than a {{#controls}} loop, matching the
+       sibling pedal: the indexed form is what is known to work against this
+       mod-ui, and it keeps Mode first regardless of how the host orders them.
+       Row one is Mode / Tone / Mix, row two is Rate / Depth - the wrap is left
+       to inline-block flow, three 66px knobs being the most that fit. -->
+  <div class="mod-control-group clearfix">
+    {{#controls.0}}
+    <div class="mod-knob" title="{{comment}}">
+      <div
+        class="mod-knob-image"
+        mod-role="input-control-port"
+        mod-port-symbol="{{symbol}}"
+        mod-widget-rotation="270"
+      >
+        <div class="mod-knob-pointer"></div>
+      </div>
+      <span class="mod-knob-title">{{name}}</span>
+      <span
+        class="mod-knob-value"
+        mod-role="input-control-value"
+        mod-port-symbol="{{symbol}}"
+      ></span>
+    </div>
+    {{/controls.0}} {{#controls.1}}
+    <div class="mod-knob" title="{{comment}}">
+      <div
+        class="mod-knob-image"
+        mod-role="input-control-port"
+        mod-port-symbol="{{symbol}}"
+        mod-widget-rotation="270"
+      >
+        <div class="mod-knob-pointer"></div>
+      </div>
+      <span class="mod-knob-title">{{name}}</span>
+      <span
+        class="mod-knob-value"
+        mod-role="input-control-value"
+        mod-port-symbol="{{symbol}}"
+      ></span>
+    </div>
+    {{/controls.1}} {{#controls.2}}
+    <div class="mod-knob" title="{{comment}}">
+      <div
+        class="mod-knob-image"
+        mod-role="input-control-port"
+        mod-port-symbol="{{symbol}}"
+        mod-widget-rotation="270"
+      >
+        <div class="mod-knob-pointer"></div>
+      </div>
+      <span class="mod-knob-title">{{name}}</span>
+      <span
+        class="mod-knob-value"
+        mod-role="input-control-value"
+        mod-port-symbol="{{symbol}}"
+      ></span>
+    </div>
+    {{/controls.2}} {{#controls.3}}
+    <div class="mod-knob" title="{{comment}}">
+      <div
+        class="mod-knob-image"
+        mod-role="input-control-port"
+        mod-port-symbol="{{symbol}}"
+        mod-widget-rotation="270"
+      >
+        <div class="mod-knob-pointer"></div>
+      </div>
+      <span class="mod-knob-title">{{name}}</span>
+      <span
+        class="mod-knob-value"
+        mod-role="input-control-value"
+        mod-port-symbol="{{symbol}}"
+      ></span>
+    </div>
+    {{/controls.3}} {{#controls.4}}
+    <div class="mod-knob" title="{{comment}}">
+      <div
+        class="mod-knob-image"
+        mod-role="input-control-port"
+        mod-port-symbol="{{symbol}}"
+        mod-widget-rotation="270"
+      >
+        <div class="mod-knob-pointer"></div>
+      </div>
+      <span class="mod-knob-title">{{name}}</span>
+      <span
+        class="mod-knob-value"
+        mod-role="input-control-value"
+        mod-port-symbol="{{symbol}}"
+      ></span>
+    </div>
+    {{/controls.4}}
+  </div>
+
+  <div class="mod-footswitch" mod-role="bypass"></div>
+
+  <div class="mod-pedal-input">
+    {{#effect.ports.audio.input}}
+    <div
+      class="mod-input mod-input-disconnected"
+      title="{{name}}"
+      mod-role="input-audio-port"
+      mod-port-symbol="{{symbol}}"
+    >
+      <div class="mod-pedal-input-image"></div>
+    </div>
+    {{/effect.ports.audio.input}}
+  </div>
+
+  <div class="mod-pedal-output">
+    {{#effect.ports.audio.output}}
+    <div
+      class="mod-output mod-output-disconnected"
+      title="{{name}}"
+      mod-role="output-audio-port"
+      mod-port-symbol="{{symbol}}"
+    >
+      <div class="mod-pedal-output-image"></div>
+    </div>
+    {{/effect.ports.audio.output}}
+  </div>
+</div>

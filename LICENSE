@@ -1,0 +1,32 @@
+MIT License
+
+Copyright 2026 Looperlative Audio Products
+    - the LV2 port: juno_chorus.cpp, the Turtle metadata, the modgui, the
+      build scripts and the tests.
+
+Copyright 2020 Peter Allwin
+    - the chorus algorithm and its constants, from peterall/junologue-chorus
+      (https://github.com/peterall/junologue-chorus), whose delay ranges, LFO
+      rates and mode gains are reproduced here. A verbatim copy of that project
+      is kept in upstream/ under its own LICENSE.
+
+Copyright 2014 Emilie Gillet
+    - SoftLimit(), from stmlib (https://github.com/pichenettes/stmlib), by way
+      of junologue-chorus.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of
+this software and associated documentation files (the "Software"), to deal in
+the Software without restriction, including without limitation the rights to
+use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.

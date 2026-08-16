@@ -1,0 +1,226 @@
+/* LOOPERLATIVE JUNO CHORUS - MOD PEDAL UI
+ *
+ * Deliberately image-free apart from the footswitch, which is mod-ui's own
+ * shared asset. The pedal body and the knobs are CSS gradients, so this bundle
+ * carries no pedal art and borrows none from the GPL-3.0 dm-* bundles.
+ *
+ * The knobs work because mod-ui's control widget honours mod-widget-rotation
+ * (modgui.js, getAndSetSize): with that attribute set it skips the filmstrip
+ * sprite entirely and applies a CSS `transform: rotate()` instead, sweeping
+ * -135deg to +135deg for a value of 270. Without the attribute mod-ui would
+ * wait for a background-image to measure and the knob would never initialise.
+ *
+ * {{{cns}}} is mod-ui's per-plugin class namespace and {{{ns}}} is the query
+ * string that points /resources/... at THIS bundle. Bare /resources paths fall
+ * through to mod-ui's shared assets, which is what the footswitch wants.
+ *
+ * Taller than the sibling chorus at 500px, because five controls need two knob
+ * rows. The wrap is left to inline-block flow rather than being positioned:
+ * three 66px knobs are the most that fit across a 230px pedal, so Mode / Tone /
+ * Mix land on the first row and Rate / Depth centre themselves on the second.
+ * tools/make-modgui-images.py mirrors the geometry below; change one, change both.
+ */
+
+@import url(/fonts/questrial/stylesheet.css);
+@import url(/fonts/nexa/stylesheet.css);
+
+/* = CONTAINER
+================================================ */
+.mod-pedal-junochorus{{{cns}}} {
+    position: absolute;
+    width: 230px;
+    height: 500px;
+    border-radius: 16px;
+    background:
+        linear-gradient(160deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,0) 42%),
+        linear-gradient(180deg, #6a6f88 0%, #464a63 46%, #31344a 100%);
+    box-shadow:
+        inset 0 1px 0 rgba(255,255,255,.28),
+        inset 0 -2px 6px rgba(0,0,0,.55),
+        0 6px 14px rgba(0,0,0,.45);
+}
+
+/* Screw heads, one per corner. Cheap depth cue, no image. */
+.mod-pedal-junochorus{{{cns}}}::before,
+.mod-pedal-junochorus{{{cns}}}::after {
+    content: "";
+    position: absolute;
+    left: 12px;
+    right: 12px;
+    height: 9px;
+    background:
+        radial-gradient(circle at 4px 4px, #1b1e2c 0 3px, rgba(0,0,0,0) 4px) left top no-repeat,
+        radial-gradient(circle at 5px 4px, #1b1e2c 0 3px, rgba(0,0,0,0) 4px) right top no-repeat;
+    background-size: 9px 9px, 9px 9px;
+}
+.mod-pedal-junochorus{{{cns}}}::before { top: 11px; }
+.mod-pedal-junochorus{{{cns}}}::after  { bottom: 11px; }
+
+/* = AUDIO PORTS
+================================================
+ * Only the vertical offset is ours - mod-ui's pedals.css already pins these to
+ * the left and right edges. Two in and two out here, so they need more room
+ * than the sibling pedal's single input.
+ */
+.mod-pedal-junochorus{{{cns}}} .mod-pedal-input  { top: 96px; }
+.mod-pedal-junochorus{{{cns}}} .mod-pedal-output { top: 96px; }
+
+/* = BRAND
+================================================ */
+.mod-pedal-junochorus{{{cns}}} .mod-plugin-brand {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 228px;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.mod-pedal-junochorus{{{cns}}} .mod-plugin-brand h1 {
+    display: inline-block;
+    margin: 0;
+    padding: 2px 10px 0;
+    font-family: "Nexa", Helvetica, Arial, sans-serif;
+    font-size: 15px;
+    /* 1px, not 3px: "LOOPERLATIVE" is twelve characters and 3px of tracking
+     * pushes the plate to roughly 185px inside a 230px pedal. */
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.62);
+    border: 2px solid rgba(255,255,255,.35);
+    border-radius: 9px;
+}
+
+/* = PLUGIN NAME
+================================================ */
+.mod-pedal-junochorus{{{cns}}} .mod-plugin-name {
+    position: absolute;
+    left: 18px;
+    right: 18px;
+    top: 420px;
+    overflow: hidden;
+    text-align: center;
+}
+
+.mod-pedal-junochorus{{{cns}}} .mod-plugin-name h1 {
+    margin: 0;
+    font-family: "Questrial", Helvetica, Arial, sans-serif;
+    font-size: 20px;
+    line-height: 1;
+    color: #f2f5f7;
+    text-shadow: 0 1px 2px rgba(0,0,0,.6);
+}
+
+/* = BYPASS LIGHT
+================================================
+ * background-image comes from mod-ui's pedals.css (.mod-light.on / .off), so
+ * only the box needs placing.
+ */
+.mod-pedal-junochorus{{{cns}}} .mod-light {
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    top: 284px;
+    height: 32px;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+/* = FOOTSWITCH
+================================================
+ * Shared mod-ui asset: a two-frame strip, off on the bottom half and on on the
+ * top, which is why the .on rule only moves background-position-y.
+ */
+.mod-pedal-junochorus{{{cns}}} .mod-footswitch {
+    position: absolute !important;
+    bottom: 95px;
+    left: 13px;
+    right: 13px;
+    margin: auto;
+    width: 66px;
+    height: 66px;
+    cursor: pointer;
+    background-image: url(/resources/pedals/footswitch.png);
+    background-position: bottom center;
+    background-repeat: no-repeat;
+    background-size: auto 132px;
+}
+.mod-pedal-junochorus{{{cns}}} .mod-footswitch.on {
+    background-position-y: top !important;
+}
+
+/* = KNOBS
+================================================ */
+.mod-pedal-junochorus{{{cns}}} .mod-control-group {
+    position: relative;
+    margin: 26px 8px 0 !important;
+    text-align: center;
+    z-index: 30;
+}
+
+.mod-pedal-junochorus{{{cns}}} .mod-control-group .mod-knob {
+    display: inline-block;
+    position: relative;
+    width: 66px;
+    /* Gap between the two rows. Without it the second row's knob caps sit hard
+     * against the first row's value readouts. */
+    margin-bottom: 10px;
+    vertical-align: top;
+}
+
+/* This is the element mod-ui rotates. Keep the pointer as a child so it turns
+ * with the cap; nothing here may be overflow:hidden or the pointer is clipped
+ * at the extremes of the sweep. */
+.mod-pedal-junochorus{{{cns}}} .mod-control-group .mod-knob .mod-knob-image {
+    position: relative;
+    width: 54px;
+    height: 54px;
+    margin: 0 auto;
+    border-radius: 50%;
+    cursor: ns-resize;
+    background:
+        radial-gradient(circle at 50% 34%, #edeef5 0%, #bcbfd2 46%, #7f83a0 78%, #5a5e78 100%);
+    box-shadow:
+        0 2px 4px rgba(0,0,0,.55),
+        inset 0 -2px 5px rgba(0,0,0,.35),
+        inset 0 2px 3px rgba(255,255,255,.55);
+}
+
+.mod-pedal-junochorus{{{cns}}} .mod-control-group .mod-knob .mod-knob-pointer {
+    position: absolute;
+    left: 50%;
+    top: 5px;
+    width: 3px;
+    height: 17px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: #1d1f2b;
+    box-shadow: 0 1px 0 rgba(255,255,255,.35);
+}
+
+.mod-pedal-junochorus{{{cns}}} .mod-control-group .mod-knob > span.mod-knob-title {
+    display: block;
+    margin-top: 5px;
+    font-family: "Questrial", Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    font-weight: bold;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: rgba(255,255,255,.85);
+    overflow: hidden;
+}
+
+/* mod-ui turns this into an editable field on click, so it needs to stay
+ * clickable and readable rather than being decoration. Mode is an enumeration,
+ * so this is where "I", "I+II" and "II" appear - it is the only label the mode
+ * knob gets, which is why it must not be hidden. */
+.mod-pedal-junochorus{{{cns}}} .mod-control-group .mod-knob > span.mod-knob-value {
+    display: block;
+    margin-top: 3px;
+    font-family: "Questrial", Helvetica, Arial, sans-serif;
+    font-size: 10px;
+    line-height: 1.3;
+    color: rgba(255,255,255,.55);
+    cursor: text;
+    overflow: hidden;
+}

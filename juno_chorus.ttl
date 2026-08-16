@@ -1,0 +1,105 @@
+@prefix doap:   <http://usefulinc.com/ns/doap#> .
+@prefix foaf:   <http://xmlns.com/foaf/0.1/> .
+@prefix lv2:    <http://lv2plug.in/ns/lv2core#> .
+@prefix rdf:    <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:   <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix units:  <http://lv2plug.in/ns/extensions/units#> .
+@prefix pprops: <http://lv2plug.in/ns/ext/port-props#> .
+@prefix mod:    <http://moddevices.com/ns/mod#> .
+
+<http://looperlative.com/plugins/juno_chorus>
+    a lv2:Plugin, lv2:ChorusPlugin ;
+    lv2:project [
+        a doap:Project ;
+        doap:name "Looperlative Chorus LV2 Plugin" ;
+        doap:maintainer [
+            a foaf:Organization ;
+            foaf:name "Looperlative Audio Products" ;
+            foaf:homepage <http://looperlative.com/> ;
+        ] ;
+    ] ;
+
+    doap:name "Looperlative Juno Chorus" ;
+    doap:license <https://opensource.org/licenses/MIT> ;
+    rdfs:comment "Juno-60 style BBD chorus, stereo in and out. One delay line read by left and right in counter-phase, swept by the two original LFOs at 0.513 Hz and 0.863 Hz. Summing the outputs to mono partially cancels the effect." ;
+
+    # No allocation, locking or I/O in run().
+    lv2:optionalFeature lv2:hardRTCapable ;
+
+    mod:brand "Looperlative" ;
+    mod:label "Juno Chorus" ;
+
+    lv2:port [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 0 ;
+        lv2:symbol "mode" ;
+        lv2:name "Mode" ;
+        lv2:default 0 ;
+        lv2:minimum 0 ;
+        lv2:maximum 2 ;
+        lv2:portProperty lv2:integer, lv2:enumeration ;
+        lv2:scalePoint [ rdfs:label "I" ;    rdf:value 0 ] ;
+        lv2:scalePoint [ rdfs:label "I+II" ; rdf:value 1 ] ;
+        lv2:scalePoint [ rdfs:label "II" ;   rdf:value 2 ] ;
+        rdfs:comment "Which of the two chorus LFOs is heard, as on the Juno's two buttons. I is 0.513 Hz, II is 0.863 Hz, I+II runs both at -3 dB." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 1 ;
+        lv2:symbol "tone" ;
+        lv2:name "Tone" ;
+        lv2:default 50.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "Brightness of the bucket-brigade emulation: sweeps the low-pass before the delay over 2-23.5 kHz and the one after it over 6-23.5 kHz. Low is the dull, dark BBD voice." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 2 ;
+        lv2:symbol "mix" ;
+        lv2:name "Mix" ;
+        lv2:default 50.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 100.0 ;
+        units:unit units:pc ;
+        rdfs:comment "Dry/wet balance, equal power. 50 is the classic setting. At 0 the output is dry on both sides and there is no stereo width." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 3 ;
+        lv2:symbol "rate" ;
+        lv2:name "Rate" ;
+        lv2:default 1.0 ;
+        lv2:minimum 0.25 ;
+        lv2:maximum 4.0 ;
+        lv2:portProperty pprops:logarithmic ;
+        rdfs:comment "Multiplier on both LFO rates. 1.0 is the hardware speed; the Juno has no such control." ;
+    ], [
+        a lv2:InputPort, lv2:ControlPort ;
+        lv2:index 4 ;
+        lv2:symbol "depth" ;
+        lv2:name "Depth" ;
+        lv2:default 100.0 ;
+        lv2:minimum 0.0 ;
+        lv2:maximum 200.0 ;
+        units:unit units:pc ;
+        rdfs:comment "Multiplier on the sweep width, about the centre of the delay range. 100 is the hardware sweep; the Juno has no such control. At 0 the delay is static and the chorus becomes a fixed comb." ;
+    ], [
+        a lv2:InputPort, lv2:AudioPort ;
+        lv2:index 5 ;
+        lv2:symbol "input_left" ;
+        lv2:name "Input Left" ;
+    ], [
+        a lv2:InputPort, lv2:AudioPort ;
+        lv2:index 6 ;
+        lv2:symbol "input_right" ;
+        lv2:name "Input Right" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 7 ;
+        lv2:symbol "output_left" ;
+        lv2:name "Output Left" ;
+    ], [
+        a lv2:OutputPort, lv2:AudioPort ;
+        lv2:index 8 ;
+        lv2:symbol "output_right" ;
+        lv2:name "Output Right" ;
+    ] .
