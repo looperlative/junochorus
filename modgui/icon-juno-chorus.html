@@ -6,11 +6,18 @@
 
   <div class="mod-light on" mod-role="bypass-light"></div>
 
-  <!-- Five indexed blocks rather than a {{#controls}} loop, matching the
-       sibling pedal: the indexed form is what is known to work against this
+  <!-- Five indexed control blocks rather than one iterated section, matching
+       the sibling pedal: the indexed form is what is known to work against this
        mod-ui, and it keeps Mode first regardless of how the host orders them.
        Row one is Mode / Tone / Mix, row two is Rate / Depth - the wrap is left
-       to inline-block flow, three 66px knobs being the most that fit. -->
+       to inline-block flow, three 66px knobs being the most that fit.
+
+       NOTHING in this file may contain Mustache syntax outside a real tag, HTML
+       comments included. Mustache has no notion of a comment host-side: it
+       parses this whole file as a template, so a section tag written here as
+       prose opens a section that is never closed, Mustache.render() throws, and
+       the pedal silently cannot be dragged onto the board. That failure reaches
+       the server as nothing at all - no request, no log line. -->
   <div class="mod-control-group clearfix">
     {{#controls.0}}
     <div class="mod-knob" title="{{comment}}">

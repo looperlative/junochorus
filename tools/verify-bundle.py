@@ -20,11 +20,15 @@ Checks:
   * control-port default, minimum and maximum
   * a modgui:gui block exists and every file it points at is present in the
     bundle (mod-ui drops the pedal UI and falls back to sliders otherwise)
+  * the icon template's Mustache sections balance - see the comment on
+    mustache_section_errors(), which is the one check here that guards a
+    failure the server never sees at all
 
 Exit status is 0 only if everything passes.
 """
 
 import ctypes
+import re
 import os
 import sys
 
@@ -221,6 +225,7 @@ def verify(bundle_path):
         return rep.failures
 
     gui = guis[0]
+    templates = {}
     for key in MODGUI_FILES + ["resourcesDirectory"]:
         pred = lilv.lilv_new_uri(world, (MODGUI + key).encode())
         vals = nodes_to_list(lilv.lilv_world_find_nodes(world, gui, pred, None))
@@ -230,11 +235,58 @@ def verify(bundle_path):
         target = node_str(vals[0])
         # lilv resolves these to absolute file: URIs.
         path = target[7:] if target.startswith("file://") else target
-        rep.check(os.path.exists(path), "modgui:%s resolves to a file in the bundle" % key,
-                  "missing: %s" % path)
+        if rep.check(os.path.exists(path),
+                     "modgui:%s resolves to a file in the bundle" % key,
+                     "missing: %s" % path):
+            templates[key] = path
+
+    # --- the icon template's Mustache sections balance ---------------------
+    for key in ("iconTemplate", "settingsTemplate"):
+        if key in templates:
+            bad = mustache_section_errors(templates[key])
+            rep.check(not bad, "modgui:%s Mustache sections balance" % key,
+                      "; ".join(bad))
 
     lilv.lilv_world_free(world)
     return rep.failures
+
+
+# Mustache tags, with triple-stache stripped first so {{{ns}}} is not mistaken
+# for a tag named "{ns".
+_TRIPLE = re.compile(r"\{\{\{.*?\}\}\}", re.S)
+_TAG = re.compile(r"\{\{([#^/&!>]?)\s*(.*?)\s*\}\}", re.S)
+
+
+def mustache_section_errors(path):
+    """Return a list of section-balance problems in a Mustache template.
+
+    Worth a build gate because the failure is completely silent. Mustache has no
+    host-side notion of a comment - it parses the entire file, HTML comments
+    included - so a section tag written as prose inside an <!-- --> opens a
+    section that is never closed. Mustache.render() then throws in the browser,
+    mod-ui cannot build the pedal icon, and the plugin simply refuses to be
+    dragged onto the pedalboard. Nothing reaches the server: no request, no log
+    line, nothing in mod-host.log, and every server-side check still passes.
+    """
+    with open(path, encoding="utf-8", errors="replace") as fh:
+        text = _TRIPLE.sub("", fh.read())
+
+    stack = []
+    errors = []
+    for kind, name in _TAG.findall(text):
+        if kind in ("#", "^"):
+            stack.append(name)
+        elif kind == "/":
+            if not stack:
+                errors.append("{{/%s}} closes a section that was never opened" % name)
+            elif stack[-1] != name:
+                errors.append("{{/%s}} closes while {{#%s}} is still open"
+                              % (name, stack[-1]))
+            else:
+                stack.pop()
+    for name in stack:
+        errors.append("{{#%s}} is never closed" % name)
+    return errors
 
 
 def main():
