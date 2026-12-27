@@ -21,6 +21,8 @@
 
     doap:name "Looperlative Juno Chorus" ;
     doap:license <https://opensource.org/licenses/MIT> ;
+    lv2:minorVersion 2 ;
+    lv2:microVersion 0 ;
     rdfs:comment "Juno-60 style BBD chorus, stereo in and out. One delay line read by left and right in counter-phase, swept by the two original LFOs at 0.513 Hz and 0.863 Hz. Summing the outputs to mono partially cancels the effect." ;
 
     # No allocation, locking or I/O in run().
