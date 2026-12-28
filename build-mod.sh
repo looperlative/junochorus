@@ -91,6 +91,7 @@ install -m 644 "${HERE}/manifest.ttl"     "${BUNDLE}/manifest.ttl"
 install -m 644 "${HERE}/juno_chorus.ttl"  "${BUNDLE}/juno_chorus.ttl"
 install -m 644 "${HERE}/modgui.ttl"       "${BUNDLE}/modgui.ttl"
 cp -r "${HERE}/modgui" "${BUNDLE}/modgui"
+install -m 644 "${HERE}/LICENSE" "${BUNDLE}/LICENSE"
 chmod -R a+rX "${BUNDLE}/modgui"
 chmod 644 "${BUNDLE}/${SO_NAME}"
 
