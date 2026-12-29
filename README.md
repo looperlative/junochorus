@@ -104,7 +104,7 @@ be replaced without reflashing and survives an A/B upgrade.
 `build-mod.sh` links through the LoopPad rootfs compiler
 (`Buildroot/build/output/host/bin/aarch64-buildroot-linux-gnu-g++`), not a
 generic `aarch64-linux-gnu-g++`, so the `.so` is ABI-identical to the image by
-construction. Set `LOOPPAD_ROOT` if the tree is not at `~/Sources/LoopPad_Jack`.
+construction. Set `LOOPPAD_ROOT` if the tree is not at `~/Sources/LoopPad_Unified`.
 It needs the rootfs to have been built at least once.
 
 The finished `.so` needs only `libc`, `libm`, `libgcc_s` and `libstdc++`, all of
